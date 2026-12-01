@@ -1,0 +1,10 @@
+key,value
+center,3.0
+z,1.959963984540054
+rank_tolerance,1e-11
+score_tolerance,1e-09
+bin_lower,2.75
+bin_upper,3.25
+grid_start,2.0
+grid_step,0.05
+grid_points,41

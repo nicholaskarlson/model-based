@@ -1,0 +1,100 @@
+{
+  "analysis": {
+    "absolute_tolerance": 1e-09,
+    "boundary": "Allow p_hat=0 or1; no pseudocount, finite logit, or zero score claim there. Raw Wald degeneracy stays visible.",
+    "colleges": "All sixteen, sorted by ID. Reader illustration TC01 fixed before counts; profile pair TC01/TC02 fixed by IDs. No rank or p-value selection.",
+    "coverage": "Exact binomial enumeration, not simulation, under hypothetical independent common-risk Bernoulli samples. All three interval methods, fixed n/p grid including boundaries. No World draws or post-result tuning.",
+    "cutoff": 3.841458820694124,
+    "identification": "21 equally spaced points across the empirical MLE ridge; observed-data likelihood constant after choosing r1=a/p,r0=b/(1-p). No ignorability assumption or imputation.",
+    "intervals": [
+      "raw untruncated risk-scale Wald",
+      "Wilson score inversion",
+      "binomial likelihood-ratio support set with chi-square1 95% cutoff; asymptotic nominal calibration only, especially not guaranteed at boundaries"
+    ],
+    "kernel": "w*log(p)+(n-w)*log(1-p), with 0*log(0)=0 and impossible endpoints -Infinity internally only. Binomial coefficient omitted only for same-data comparisons.",
+    "null_probability": 0.1,
+    "profile": "For delta=p1-p0, maximize constrained two-binomial likelihood over max(0,-delta)<p0<min(1,1-delta); actual pair must be interior. Solve profile LR endpoints in [-1,1]; compare fixed-nuisance plug-in curve only where valid.",
+    "profile_max_iterations": 100,
+    "profile_score_tolerance": 1e-10,
+    "relative_tolerance": 1e-08,
+    "root_iterations": 80,
+    "z": 1.959963984540054
+  },
+  "case": "unit02",
+  "coverage_n": [
+    20,
+    70
+  ],
+  "coverage_p": [
+    0,
+    0.01,
+    0.1,
+    0.5,
+    1
+  ],
+  "created_utc": "2026-10-25T18:25:59.643822+00:00",
+  "endpoint": "Recorded withdrawal by month 12 before a competing transfer. Known transfers are non-withdrawals for this endpoint, not still-enrolled outcomes; consent_withdrawn labels remain unknown.",
+  "fixtures": [
+    {
+      "id": "hand",
+      "n": 10,
+      "w": 3
+    },
+    {
+      "id": "rare",
+      "n": 20,
+      "w": 1
+    },
+    {
+      "id": "zero",
+      "n": 20,
+      "w": 0
+    },
+    {
+      "id": "all",
+      "n": 20,
+      "w": 20
+    }
+  ],
+  "hidden_inputs": false,
+  "inputs": {
+    "anchor_baseline.csv": "8ba580b70745f3e1cda663cf0c9a277a4cedfaccb870f885ffa441f036086850",
+    "anchor_observed_registry.csv": "28c2a43ab569f517435fbb58c0152cfdbe990012f8f91139714146483e2f6e35"
+  },
+  "knowledge_disclosure": "Prior Units 1/5/10 results, original outline and readiness facts including 1219 randomized people and 11 unknown withdrawal labels (7 control,4 offered) were known. No Unit 2 college withdrawal counts, likelihood intervals, profile or coverage results were calculated before this freeze. Not blind preregistration.",
+  "new_world_draws": 0,
+  "outputs": [
+    "keyed summary CSV",
+    "all1219 people audit including unknown blanks",
+    "16-college interval/bound audit",
+    "81-row constrained profile and plug-in audit",
+    "21-row selection ridge",
+    "30-row exact coverage/mean interval width table"
+  ],
+  "population": "1219 randomized baseline respondents in the sixteen original colleges; join canonical observed registry by student_id. No invitation-frame or legacy withdrawn_12 outcome substitutes.",
+  "prefit": true,
+  "profile_grid": {
+    "points": 81,
+    "start": -0.4,
+    "step": 0.01,
+    "stop": 0.4
+  },
+  "refusals": [
+    "duplicate/missing raw IDs",
+    "inconsistent baseline eligibility or offer join",
+    "nonbinary known/label/offer",
+    "unknown label not blank",
+    "known label blank",
+    "contradictory exit/label or invalid horizon",
+    "empty known college",
+    "boundary actual profile pair or invalid constrained root",
+    "nonpositive information in interior profile"
+  ],
+  "schema_version": 1,
+  "targets": {
+    "B9-B02": "Finite randomized-roster withdrawal proportion lies between w/N and (w+u)/N without assigning the u unknown labels. Bounds are not 95% confidence intervals.",
+    "B9-I02": "Unrestricted outcome-dependent observation model: probabilities p*r1,(1-p)*r0,1-p*r1-(1-p)*r0. Empirical multinomial likelihood has an MLE ridge; sample ridge endpoints are not population confidence bounds.",
+    "B9-L02": "Per-college probability of this recorded endpoint among baseline respondents with a known canonical label under the stated observation policy. Working independent common-risk Bernoulli likelihood within each college. Not a full-roster or causal offer effect.",
+    "B9-P02": "Difference of known-record model risks TC02 minus TC01, profiling nuisance p_TC01; contextual contrast, not randomized offer effect."
+  }
+}

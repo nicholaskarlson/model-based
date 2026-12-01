@@ -1,0 +1,42 @@
+{
+  "additions": [
+    ".github/workflows/companion.yml",
+    ".gitignore",
+    ".nojekyll",
+    "SOURCE_EXPORT_SHA256SUMS",
+    "PUBLICATION_PROVENANCE.json"
+  ],
+  "catalog": [
+    "unit01",
+    "unit02",
+    "unit03",
+    "unit04",
+    "unit05",
+    "unit06",
+    "unit07",
+    "unit08",
+    "unit09",
+    "unit10"
+  ],
+  "note": "The source export was a local review. GitHub release and Pages status require separate remote checks.",
+  "original_export_manifest_sha256": "b029e7e2592932cdc42b7dbbd3f70b86563469569c918b47abd242906bcab5b3",
+  "public_only_changes": {
+    "CITATION.cff": {
+      "public_sha256": "7f5091de100773b41ad1e7e5b349f12f3533a8504e0d553f1be3df67adc59def",
+      "source_sha256": "5ee4341fee6c5d1559bc557671e3c72ec72b644a1706a802cf215090066b0435"
+    },
+    "README.md": {
+      "public_sha256": "aee83bfb42c9792fea43bfa7fc8262fc78f10a4b506a3a70fb595f3a6be90790",
+      "source_sha256": "404c4aff6158522f03f81015d2a6329c3581200e7e77e92ba591474ce425d46d"
+    },
+    "index.html": {
+      "public_sha256": "5e6141a8f4facd56fbb330f5713fc5787759e979c1ca0c1c6a4c5b7eaa2bd894",
+      "source_sha256": "6f01dafec94eb4a41afd0c2e4e4e228791ea9a569945fdc866b38ce82ee6c8c5"
+    }
+  },
+  "public_tag": "v0.10.0-review.1",
+  "reviewed_allowlist_sha256": "0dd51deb27a2e94d01c9d6146c508eeea732c0363cc92e2ef8fdcc34e127d975",
+  "reviewed_private_head": "3df1140bce944ca44ef305515b9399294c810254",
+  "schema_version": 1,
+  "source_export_sha256s": "SOURCE_EXPORT_SHA256SUMS"
+}

@@ -1,0 +1,9 @@
+{
+  "source": "unit06-diagnostics.csv",
+  "sha256": "9aa472617b91230c204d2dd67477ad1ccf4e209c6dc4ffccf6ef284634aeacf3",
+  "fixed_bins": true,
+  "same_fit_diagnostic": true,
+  "uncertainty_bands": false,
+  "hidden_inputs": false,
+  "new_world_draws": 0
+}

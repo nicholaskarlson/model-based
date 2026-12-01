@@ -1,0 +1,5 @@
+person_id,college_id,offer,visits,months
+H1,H,0,0,1
+H2,H,0,2,3
+H3,H,1,1,2
+H4,H,1,3,4

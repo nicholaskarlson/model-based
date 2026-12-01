@@ -1,0 +1,4 @@
+case,status,intercept,slope,finite_theta,loglik
+regular,finite_poisson,-0.4054651081081643,1.0986122886681096,,-5.0575122409648205
+elasticity,finite_poisson,-8.803330322114012e-17,0.5000000000000002,,-7.105746298768185
+poisson_boundary,poisson_boundary,0.0,,,-4.0

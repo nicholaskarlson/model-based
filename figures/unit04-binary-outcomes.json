@@ -1,0 +1,10 @@
+{
+  "source": "unit04-curves.csv",
+  "sha256": "d13603c40bfb14d4cab53d763f45cc9e1719d1fd0c156e3fa9ce03922cf1e2de",
+  "model": "interaction",
+  "first_gen": 0,
+  "fixed_profile_curves": true,
+  "confidence_bands": false,
+  "hidden_inputs": false,
+  "new_world_draws": 0
+}

@@ -1,0 +1,99 @@
+{
+  "case": "unit06",
+  "diagnostics": {
+    "bins": "All fits: six fixed part_time by exposure groups (0,6],(6,10],(10,12]. Include empty bins with blank rates. n,zero count,expected zeros,tail>=6 count/expected,observed/fitted mean and residual mean; same-fit descriptions only.",
+    "dispersion": "Raw sample variance/mean is descriptive only. Conditional Poisson Pearson/(n-k); NB2 Pearson using mu+mu^2/theta and n-k-1; neither is a universal goodness-of-fit p value.",
+    "elasticity": "Prespecified Poisson extra log(t/12) term; estimate total elasticity1+delta and row-HC1 normal interval/test delta0. Diagnostic of mean proportionality only, conditional on selected postassignment exposure; retain primary offset fits.",
+    "likelihood_comparison": "Report full Poisson/NB2 log likelihood and descriptive2*improvement for same adjusted design. No ordinary chi-square1 p value for Poisson dispersion boundary. No quasi AIC.",
+    "zero_laws": "Poisson exp(-mu); NB2 exp(-theta*log1p(mu/theta)); sum individual probabilities, never exp(-mean(mu)). Tail from recurrence k=0..5. No quasi zero probability is fabricated."
+  },
+  "fits": "Poisson for all three models, NB2 for adjusted only. Offset log(months_enrolled), x=prior_grade-3; diagnostic extra log(t/12) term has total exposure elasticity1+delta. No college fixed/random effects. No p-driven model selection.",
+  "fixtures": {
+    "elasticity": "t1,1,4,4; y0,2,6,10; intercept0 and extra log(t) coefficient0.5, total elasticity1.5; residual variation positive.",
+    "hypothetical": "Equal masses on conditional Poisson means0.5,3.5: marginal mean2, variance4.25, zero share average(exp(-.5),exp(-3.5)); a Poisson evaluated at mean2 has another zero share. Separate exact probability law, not World draw or Tonmick latent truth.",
+    "paths": [
+      -4.0,
+      -2.0,
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0
+    ],
+    "poisson_boundary": "Four identical y1,t1, intercept-only. NB2 mu1 maximizes each fixed-theta likelihood; likelihood increases toward Poisson as theta infinity. Finite NB coefficients/SE/theta remain blank; actual finite-NB production fit must refuse.",
+    "regular": "Two groups, t1,2,1,2 and y0,2,2,4: aggregate rates2/3 and2, IRR3, unweighted mean individual control rate1/2 differs."
+  },
+  "frozen_before_any_unit06_fits": true,
+  "inputs": {
+    "anchor_baseline.csv": "8ba580b70745f3e1cda663cf0c9a277a4cedfaccb870f885ffa441f036086850",
+    "anchor_participants.csv": "3708dda311ac5388800ade6fc6c73c31f9ed6b6d52c02bbf2be256ddd740dd2e",
+    "anchor_registry.csv": "df7761f29400ac18ea7ec6ab4f40a985e29796f12f1414e089d2781412afcd47"
+  },
+  "likelihoods": {
+    "nb2": "theta=exp(q)>0; Var(Y|X,t)=mu+mu^2/theta. Integer-product stable likelihood. Full observed joint information for beta and q, including cross terms. Full inverse, never fixed-theta beta-only inverse, supplies conventional covariance.",
+    "poisson": "Individual sum y*log(mu)-mu-lgamma(y+1). Log mean=log(t)+X beta. Poisson score X transpose(y-mu); information X transpose diag(mu)X.",
+    "quasi": "Same Poisson beta, Pearson phi=sum((y-mu)^2/mu)/(n-k), covariance phi*(X transpose diag(mu)X)^-1 and approximate t(n-k) references. No likelihood/AIC or unique fitted zero/tail law supplied by quasi alone.",
+    "row_hc1": "For Poisson use individual X(y-mu) scores and n/(n-k). NB2 uses all k+1 joint scores and n/(n-k-1). Both are row working covariance, omitting within-college products. Normal references; no cluster/design-based or causal calibration claim."
+  },
+  "limits": "Model omits college effects and within-college covariance. Exposure is postassignment; offset coefficient1 assumes proportionality conditional on X and recorded exposure, not constant individual event process proven. No causal direct/total rate effect, recovered missing outcomes, survey-population or new-college coverage. Zero-inflated and hurdle models mapped only.",
+  "models": {
+    "adjusted": [
+      "intercept",
+      "offer",
+      "prior_centered",
+      "part_time",
+      "first_gen"
+    ],
+    "elasticity": [
+      "intercept",
+      "offer",
+      "prior_centered",
+      "part_time",
+      "first_gen",
+      "log_exposure_12"
+    ],
+    "unadjusted": [
+      "intercept",
+      "offer"
+    ]
+  },
+  "observation": "All1219 baseline respondents with populated archived visits_12 and months_enrolled; same archived-record working convention as Unit1. Full actual visits, permission and comparability after consent are not established by populated cells. No replacement withdrawal labels, grades, uptake, sessions, follow-up, weights, hidden assets or new World draws. Original five ordinary CSVs preserved.",
+  "prior_knowledge": "Draft and completed Units1/2/3/4/5/10 known, including unadjusted recorded count/rate/NB2 analyses and observation limits. This adjusted extension is not blind preregistration. No proposed coefficient, zero discrepancy, dispersion, p value or preferred model is a target to reproduce.",
+  "question": "How do recorded cumulative support counts and rates relate to mentoring offer after declared baseline adjustment, and what do exposure/dispersion/zero checks actually assess?",
+  "schema_version": 1,
+  "settings": {
+    "center": 3.0,
+    "coefficient_guard": 40.0,
+    "count_budget": 10000,
+    "exposure_reference": 12.0,
+    "information_floor": 1e-10,
+    "logtheta_lower": -8.0,
+    "logtheta_upper": 8.0,
+    "max_halvings": 45,
+    "max_iterations": 120,
+    "profile_lower": -8.0,
+    "profile_step": 1.0,
+    "profile_upper": 8.0,
+    "score_tolerance": 1e-10,
+    "tail_threshold": 6,
+    "z": 1.959963984540054
+  },
+  "solver": "NumPy direct joint Newton with positive-ascent damping, scalar profile q score with independently solved nuisance roots and pivoted scalar inversion, actual base-R handwritten objective/gradient BFGS plus independent score refinement. Fixed budgets; three starts q=-1,0,1. Poisson mean finite-fit sufficient certificate is full rank of design rows with positive counts. NB2 finite-interior numerical solution checked by starts, full positive information, score and fixed q profile grid; no exhaustive global-maximum proof claimed. Guard/boundary exhaustion refuses finite NB estimate.",
+  "sources": [
+    "https://doi.org/10.1890/07-0043.1",
+    "https://doi.org/10.1002/env.702",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/family.html"
+  ],
+  "standardization": "Both offer predictions over SAME original1219 baseline X rows, equal1/N weights, common recorded exposure12 months. Report projected monthly rates r0/r1, monthly RD, RR, twelve-month count difference; joint delta covariance retained. Positive quantities/ratios use log intervals; differences use untruncated identity intervals; quasi uses t(n-k), others normal. Conditional on fixed X and reference exposure, does not impute events or identify an intervention on enrollment time. For NB use full joint covariance with zero q derivative for means.",
+  "targets": {
+    "B9-D06": "Unweighted realized archived counts and aggregate recorded visits per recorded enrolled month by actual randomized arm; descriptive.",
+    "B9-H06": "Separate exact heterogeneous-Poisson probability law and regular/exposure/boundary fixtures, without new Tonmick data.",
+    "B9-M06": "Conditional known archived-record Poisson/quasi or NB2 log mean coefficients; baseline adjustment and exposure change the fitted working target under misspecification.",
+    "B9-S06": "Shared fixed-baseline-roster monthly rates and12-month projected count contrasts under a declared mean at common reference exposure. Not a causal offer/full-ascertainment or exposure intervention effect."
+  },
+  "tolerances": {
+    "absolute": 1e-09,
+    "counts": "exact; never widen after disagreement",
+    "relative": 1e-08
+  }
+}

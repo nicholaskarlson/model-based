@@ -1,0 +1,6 @@
+{
+  "figure": 7,
+  "source": "ordinary/expected-results/unit07-intervals.csv",
+  "source_sha256": "4a63a06840cffd6f7027f445e1be9690642d317d26934c86f829a53a8abd2132",
+  "alt": "Working95percent grade-mean intervals under person, whole-college pooled-ratio and whole-college equal-mean resampling. Person intervals are narrower; the two college targets nearly coincide here, with differences across percentile, basic, studentized and BCa endpoints. No interval has been calibrated against hidden Tonmick truth."
+}

@@ -1,0 +1,11 @@
+key,value
+bootstrap_draws,1999
+people,1219
+observed_grades,1116
+colleges,16
+alpha,0.05
+z,1.959963984540054
+tie_tolerance,1e-12
+permutations,19999
+row_seed,27072026
+college_seed,27072027

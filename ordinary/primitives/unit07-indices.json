@@ -1,0 +1,17 @@
+{
+  "college_seed": 27072027,
+  "college_units": 16,
+  "domain": "B9-U07-BOOT-v1",
+  "draws": 1999,
+  "generator": "Python random.Random(seed).randrange(n), choice indices stored as data, not generated inside analyzers",
+  "index_base": 0,
+  "new_world_draws": 0,
+  "row_seed": 27072026,
+  "row_units": 1116,
+  "schema_version": 1,
+  "seed_search": false,
+  "tapes": {
+    "unit07-college-indices.csv.gz": "b32230f616e901dd2f45899061371b4e53093e721569bc78049fbd1e72bb4104",
+    "unit07-row-indices.csv.gz": "4c5428b354a8755cb3af2a8ccfe82fa20da18aae2c1c6dccecd13c45b208f171"
+  }
+}

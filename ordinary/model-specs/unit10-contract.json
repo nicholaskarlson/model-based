@@ -1,0 +1,130 @@
+{
+  "analysis": {
+    "failures": "Missing either observed arm in any college or zero/nonfinite contrast SE fails the planned analysis. Zero observed arm n or total count fails Poisson. Failures count as nonrejections and noncoverage in all-B performance; also report reject/B to (reject+failure)/B and coverage analogues. Never delete/redraw a failed dataset or change B; report valid-conditional rates separately if valid>0, refuse a case with no valid analyses. Sampling/overflow/budget failures abort with retained logs, never a success marker.",
+    "monte_carlo": "Fixed 500 independent replicate substreams; rates k/B, MCSE=sqrt(p*(1-p)/B), Wilson 95 percent intervals with frozen z, coverage likewise. Empirical bias/RMSE average valid estimates with valid denominator disclosed. No adaptive stopping or threshold-driven extension. Paired difference SE=sd(Ia-Ib)/sqrt(B).",
+    "naive": "Poisson count mean ratio from observed arm totals/counts: beta=log((sum1/n1)/(sum0/n0)), SE=sqrt(1/sum1+1/sum0); reject abs(beta/SE)>z(.975); log-ratio CI +/- zcrit*SE. It ignores extra-Poisson variation and dependence.",
+    "planned": "For every college compute mean observed Y among offered minus mean observed Y among control. Estimate is the equally weighted mean of 16 contrasts; SE=sd(contrasts)/sqrt(16); reject abs(estimate/SE)>t_15(.975); CI estimate +/- tcrit*SE. This is approximate t inference for independent college contrasts, checked by simulation, not a guarantee at J=16.",
+    "planning": "Candidate grid only, not a minimum N estimate. Under each complete/MCAR law report first grid size whose planned-test power Wilson lower bound >=.8 and null Wilson interval contains .05; allow unavailable. Selective law cannot justify recruitment sizing for the full-data target. Do not rerun seeds, calibrate a cutoff, or tune parameters toward draft results.",
+    "truth": "Check coverage against declared FULL-data mean difference and log-ratio. Under selective observation these differ from selected-record targets; report failure of the full-data analysis pipeline, not a valid test of an identified observed-data estimand."
+  },
+  "case": "unit10",
+  "design": "Condition on a balanced allocation: alternating z=0,1 within each college; exchangeable independent person frailties within independent colleges. All students have the same complete 12-month count window. No exposure offset or postassignment time denominator.",
+  "frozen_before_any_simulation": true,
+  "generator": {
+    "A1": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        -810728,
+        1403580,
+        0
+      ]
+    ],
+    "A2": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        -1370589,
+        0,
+        527612
+      ]
+    ],
+    "draw_order": "For each college: Gamma(8)/8; for each alternating person: Gamma(1), one Ucount, one Uobs. All laws/effects evaluated from these primitives. No extra U for Poisson(0).",
+    "gamma": "Marsaglia-Tsang: d=k-1/3,c=1/sqrt(9*d), x=normal, v=(1+c*x)^3, retry if nonpositive; draw u then accept if u<1-.0331*x^4 or log(u)<x*x/2+d*(1-v+log(v)); return d*v. For 0<k<1 first Gamma(k+1), then multiply by a new U^(1/k). Reject nonpositive/nonfinite shape.",
+    "moduli": [
+      4294967087,
+      4294944443
+    ],
+    "name": "MRG32k3a",
+    "normal": "sqrt(-2*log(u1))*cos(2*pi*u2), no cached sine variate",
+    "overflow": "Python arbitrary integers. NumPy int64 direct recurrence products fit; modular matrix products split each factor into 16-bit pieces before summing reduced products. Base R uses exact-integer-valued doubles; recurrence magnitudes <2^53 and split 16-bit matrix products/sums <2^53. Never convert states to signed R integers.",
+    "poisson": "Single-U inverse CDF: for mean<=64 accumulate exp(-mean)*mean^k/k! from k=0, use smallest k with F(k)>=U. For mean>64 start mass at floor(mean), obtain its CDF by downward recurrence, then locate U downward/upward; ties use <=. Never call a library RNG/sampler. Reject negative/nonfinite mean and sampler step-budget exhaustion.",
+    "recurrence": "p1=(1403580*s1-810728*s0) mod m1; p2=(527612*s5-1370589*s3) mod m2; shift each triple, append p. d=p1-p2; if d<=0 add m1; uniform=d/(m1+1), strictly in (0,1).",
+    "substreams": "Compute A^(2^76) by 76 modular matrix squarings separately in each route. Reserve blocks 0 raw vectors, 1 Gamma vectors, 2 Poisson vectors, 3 tiny end-to-end fixture, 4 unused; replicate b starts at block 5+b-1. Each size restarts there, deliberately paired. Reject consumption >1,000,000 per replicate, far below 2^76. No wall-clock seed, hash seed or library RNG.",
+    "vectors": "Publish first 1000 raw uniform outputs and six states; 1000 Gamma(.7),Gamma(1),Gamma(8) rows and 1000 Poisson(0),Poisson(.2),Poisson(2.5),Poisson(64),Poisson(80) rows on separate reserved substreams; raw Poisson variates and states exact. Also compare complete tiny simulated data, not just uniforms."
+  },
+  "laws": {
+    "college": "A ~ Gamma(shape=8,scale=1/8), independent by college",
+    "count": "Y | A,G,z ~ Poisson(2.5 * ratio**z * A_effective * G). independent uses A_effective=1; other laws use A.",
+    "nuisance": "Round declared sensitivity values, not fitted or known Tonmick parameters. Results are conditional on these values. Missingness and dependence laws are hypothetical challenges.",
+    "observation": "independent/clustered: R=1; mcar: R=I(Uobs<.8); selective: R=I(Uobs<logistic(1.5-.8*G-.6*z)). Observation U is independent of count uniforms conditional on variables. No imputation or inverse weighting.",
+    "pairing": "Identical A/G/count-uniform/observation-uniform inputs within a replicate across laws/effects/sample sizes; randomness is generated once per size/replicate. Always generate A and Uobs even when unused. Comparisons use paired Monte Carlo uncertainty; no independent-case assumption.",
+    "person": "G ~ Gamma(shape=1,scale=1), independent by person"
+  },
+  "limits": "No proof of actual Tonmick latent truth, causal offer effect, real college transportability, complete ascertainment or adequacy of the planning assumptions. No observed-effect post hoc power. Finite precision and pseudorandomness remain numerical approximations.",
+  "namespace": "book9-hypothetical-planning-v1",
+  "outputs": {
+    "draws": "Every size/replicate start and end six-state, uniforms consumed, disjoint-block budget check.",
+    "fingerprints": "token_i=4*full_count_i+2*observed_i+z_i; h=sum((token_i*65599**(N-1-i)) mod m) mod m for m=2147483647 and 2147483629. Reduce each product before summing so R sums stay below 2^53.",
+    "fixture": "Complete eight-person, two-college hypothetical data on reserved block 3 for clustered alternative and selectively observed null; latent factors/uniforms/full counts/inclusion compared across all routes.",
+    "replicates": "One row per case/replicate: observed/full arm counts and totals, every college difference, method estimate/SE/statistic/CI and validity/rejection/coverage flags. Blank failed estimates. Two modular polynomial data fingerprints, not cryptographic hashes, cover every full count, observation flag and arm index.",
+    "summary": "Every case/method: all-B attempts, valid/failure/reject/covered counts, unconditional/conditional rates, MCSE, Wilson intervals, failure upper bounds, valid-estimate bias/RMSE/mean-SE. Also paired rejection differences, analytic moments and declared first-grid-size screen.",
+    "vectors": "1000 rows with raw six states, uniform, Gamma .7/1/8, Poisson 0/.2/2.5/64/80 and post-sampler states. Raw states/counts are exact."
+  },
+  "population": "New hypothetical studies, sixteen independently generated colleges, equal recruited sizes and half offered within every college; these are not observed Tonmick persons or new World draws.",
+  "prior_knowledge": "Draft mentions 15 percent rise, about 56 percent power, N about 2300 and 5.5 percent error; those are not targets to reproduce. Existing count dispersion and Unit 5 clues are already known. No blind preregistration claimed.",
+  "question": "Under explicit hypothetical future designs, how do two prespecified tests behave for a 15 percent rise in cumulative 12-month support visits?",
+  "schema_version": 1,
+  "settings": {
+    "alpha": 0.05,
+    "base_mean": 2.5,
+    "college_shape": 8.0,
+    "colleges": 16,
+    "effect_ratio": 1.15,
+    "jump_squarings": 76,
+    "mc_z": 1.959963984540054,
+    "mcar_probability": 0.8,
+    "person_shape": 1.0,
+    "planning_power": 0.8,
+    "replicates": 500,
+    "reserved_substreams": 5,
+    "sampler_max_steps": 10000,
+    "schema": 1,
+    "seed0": 12345,
+    "seed1": 12345,
+    "seed2": 12345,
+    "seed3": 12345,
+    "seed4": 12345,
+    "seed5": 12345,
+    "selection_frailty": 0.8,
+    "selection_intercept": 1.5,
+    "selection_offer": 0.6,
+    "t_critical": 2.131449545559323,
+    "uniform_budget": 1000000,
+    "vector_length": 1000,
+    "z_critical": 1.959963984540054
+  },
+  "sources": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/parallel/html/RngStream.html",
+    "https://svn.r-project.org/R/trunk/src/main/RNG.c",
+    "https://svn.r-project.org/R/trunk/src/library/parallel/src/rngstream.c",
+    "https://doi.org/10.1145/358407.358414"
+  ],
+  "targets": {
+    "B9-D10": "Marginal future-student mean count difference, 2.5*(ratio-1), across independent hypothetical colleges.",
+    "B9-R10": "Marginal future-student count mean ratio.",
+    "B9-S10": "Rejection probability, interval coverage, fit failure rate and Monte Carlo uncertainty under each declared repeated-data law."
+  },
+  "tolerances": {
+    "absolute": 1e-09,
+    "integers": "exact; counts, states, inclusion, rejection and coverage flags",
+    "relative_SE": 1e-06,
+    "relative_estimates": 1e-08
+  }
+}

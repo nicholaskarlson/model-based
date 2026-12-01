@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 1 · What a Model Claims</title>
+<style>body{margin:0;background:#faf9f6;color:#20262b;font:18px/1.65 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:48px 24px}h1{font:42px/1.2 Georgia,serif}h2{font-size:24px;margin-top:2em}a{color:#1b5266}li{margin-bottom:10px}code{font-size:15px;overflow-wrap:anywhere}</style>
+<main><a href="../index.html">← Companion home</a><p>Unit 1 · Foundation pilot</p><h1>What a Model Claims</h1>
+<p>The services office needs a workload target before it needs a count model. Cumulative visits per entrant and visits per enrollment month answer different questions.</p>
+<h2>Inspect the inputs</h2><ul>
+<li><a href="../ordinary/data/anchor_baseline.csv">Baseline randomized roster</a></li>
+<li><a href="../ordinary/data/anchor_participants.csv">Invitation frame and colleges</a></li>
+<li><a href="../ordinary/data/anchor_registry.csv">Recorded visits and months</a></li>
+<li><a href="../ordinary/dictionaries/registry_dictionary.csv">Registry dictionary</a></li>
+<li><a href="../ordinary/model-specs/unit01-contract.json">Scientific target and analysis contract</a></li>
+<li><a href="../ordinary/primitives/unit01-assignments.json">Frozen within-college assignments</a></li>
+</ul>
+<h2>Run one case</h2><p><code>python scripts/check_unit01.py --base-r --outdir build/unit01-first</code></p>
+<p>Run from the companion root with Python 3.10–3.12, NumPy 1.26.4 and Rscript available.</p>
+<p><a href="../ordinary/source/unit01_numpy.py">NumPy direct likelihood</a> ·
+<a href="../ordinary/source/unit01_stdlib.py">Scalar Python profile likelihood</a> ·
+<a href="../ordinary/source/unit01_base_r.R">Base R likelihood</a></p>
+<h2>Inspect the result</h2>
+<p><a href="../ordinary/expected-results/unit01.csv">The checking reference</a> holds keyed full-precision summaries. Your fresh output includes the reconstructed people and college audit tables and the route logs.</p>
+<p>Compare count and rate targets, conditional dispersion, fitted zero expectations, the two sharp nulls, and Monte Carlo standard errors. A rate offset does not automatically identify an effect when enrollment time can change after assignment.</p>
+<h2>Keep the claim bounded</h2>
+<p>The primary target concerns archived recorded counts. Populated cells do not establish complete capture of actual visits after consent withdrawal. Row-based sandwich uncertainty does not repair dependence or transport to new colleges. The normal Neyman interval is approximate, and a sharp-null p value is not an interval for an average effect.</p>
+<p>The ordinary companion excludes the paid manuscript, principal exercise solutions and hidden World benchmarks.</p></main></html>

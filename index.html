@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model-Based Reasoning with Statistics</title>
+<style>
+body{margin:0;background:#faf9f6;color:#20262b;font:18px/1.65 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:56px 24px}
+h1{font-family:Georgia,serif;font-size:clamp(32px,6vw,55px);line-height:1.13;max-width:800px}
+h2{font-size:24px;margin-top:2em}a{color:#1b5266}small,.muted{color:#50616a}nav{display:flex;gap:24px;flex-wrap:wrap;border-bottom:1px solid #d4dcdf;padding-bottom:16px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #d4dcdf;padding:12px 8px}code{font-size:15px;overflow-wrap:anywhere}
+</style><main>
+<nav><strong>NEKpress Research</strong><a href="site/unit01.html">Unit 1</a><a href="site/unit02.html">Unit 2</a><a href="site/unit03.html">Unit 3</a><a href="site/unit05.html">Unit 5</a><a href="site/unit10.html">Unit 10</a><a href="ordinary/model-specs/unit01-contract.json">Read the contract</a><a href="README.md">Reproduce</a><a href="site/unit04.html">Unit 4</a><a href="site/unit06.html">Unit 6</a><a href="site/unit07.html">Unit 7</a><a href="site/unit08.html">Unit 8</a><a href="site/unit09.html">Unit 9</a></nav>
+<p class="muted">Book 9 · Ordinary numerical companion · Working review v0.10.0</p>
+<h1>What did the model assume?</h1>
+<p>Compare recorded visit counts and enrollment-time rates, inspect the uncertainty behind each model, and reproduce the calculation by three independent routes.</p>
+<p>This local review contains ten implemented bounded cases. All people, colleges and findings are fictional. The full book and its later cases remain in development.</p>
+<h2>Begin with the question</h2>
+<table><tr><th>Question</th><th>Where to start</th></tr>
+<tr><td>How much recorded workload differed between the assigned arms?</td><td><a href="site/unit01.html">Cumulative counts</a></td></tr>
+<tr><td>What changes when the denominator is enrollment time?</td><td><a href="ordinary/model-specs/unit01-contract.json">Targets and observation</a></td></tr>
+<tr><td>What does a likelihood identify?</td><td><a href="site/unit02.html">Likelihood and observation</a></td></tr>
+<tr><td>What remains useful when a model is wrong?</td><td><a href="site/unit03.html">Grade projections and uncertainty</a></td></tr>
+<tr><td>How do odds connect to risks and boundary fits?</td><td><a href="site/unit04.html">Yes or no outcomes</a></td></tr>
+<tr><td>How do ordered answers and observation affect an association?</td><td><a href="site/unit05.html">Ordered categories</a></td></tr>
+<tr><td>How do counts and exposure change a rate?</td><td><a href="site/unit06.html">Counts and Rates</a></td></tr>
+<tr><td>What study would produce useful evidence?</td><td><a href="site/unit10.html">Hypothetical planning simulation</a></td></tr>
+<tr><td>Can I inspect the records before installing software?</td><td><a href="ordinary/data/anchor_registry.csv">Registry CSV</a> · <a href="ordinary/dictionaries/registry_dictionary.csv">Dictionary</a></td></tr>
+<tr><td>What assignment or sampling experiment is being repeated?</td><td><a href="site/unit07.html">Bootstrap and permutation</a></td></tr><tr><td>How do college, repeated-person and survey dependence change uncertainty?</td><td><a href="site/unit08.html">Clustered and repeated data</a></td></tr><tr><td>How does selecting among many questions change a claim?</td><td><a href="site/unit09.html">Familywise error, FDR and simultaneous intervals</a></td></tr></table>
+<h2>Reproduce the complete foundation catalog</h2>
+<p>Use Python 3.10–3.12, NumPy 1.26.4 and base R with no add-on packages.</p>
+<p><code>python scripts/verify_companion.py --base-r --outdir build/all-first</code></p>
+<p>Independent implementations reconstruct the same specified analysis from raw inputs. Agreement cannot establish the model, observation process, assignment protocol or causal interpretation.</p>
+<p><a href="LICENSES.md">Licenses and attribution</a> · <a href="CITATION.cff">Cite the exact version</a> · <a href="SHA256SUMS">File checksums</a></p>
+<small>Ten-unit working review. Check <a href="https://github.com/nicholaskarlson/model-based/releases/tag/v0.10.0-review.1">the release</a> for the exact public version and verification status.</small>
+</main></html>

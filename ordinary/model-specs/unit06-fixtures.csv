@@ -1,0 +1,13 @@
+case,index,offer,exposure,y
+regular,0,0,1,0
+regular,1,0,2,2
+regular,2,1,1,2
+regular,3,1,2,4
+elasticity,0,0,1,0
+elasticity,1,0,1,2
+elasticity,2,0,4,6
+elasticity,3,0,4,10
+poisson_boundary,0,0,1,1
+poisson_boundary,1,0,1,1
+poisson_boundary,2,0,1,1
+poisson_boundary,3,0,1,1

@@ -1,0 +1,160 @@
+{
+  "base_head": "7d496a59470e8d5baad8855b38aadb8bed1ec64b",
+  "covariance": "College CR1 G/(G-1)*(n-1)/(n-17),16 independent working clusters; t15 two-sided p and intervals approximate. Cross-endpoint contrast covariance uses aligned16cluster influences times sqrt(CR1_j CR1_k); positive correlations do not prove PRDS.",
+  "design": "16 college-specific intercepts and one offer slope; endpoint-specific observed rows among original1219 randomized baseline respondents. No cross-endpoint complete-case deletion, imputation or causal/measurement upgrade.",
+  "exact_fixture": {
+    "alternative_probabilities": [
+      0.5,
+      0.3,
+      0.15,
+      0.05
+    ],
+    "alternative_values": [
+      0.001,
+      0.02,
+      0.2,
+      1.0
+    ],
+    "description": "Mathematical p-value laws, not Tonmick truth or new World draws; exhaustive no RNG",
+    "id": "B9-U09-EXACT-A1",
+    "interpretation": "FDP=V/max(R,1); FDR=E(FDP); FWER=Pr(V>0). Zero discoveries give FDP0; all-null FDR equalsFWER. Independent null p-values are superuniform; shared law illustrates dependence without claiming BH under arbitrary dependence.",
+    "laws": [
+      "four_independent_nulls",
+      "two_null_two_alternative_independent",
+      "four_shared_nulls"
+    ],
+    "m": 4,
+    "metrics": [
+      "FWER",
+      "FDR",
+      "mean_R",
+      "mean_V",
+      "power_per_false_null",
+      "prob_no_rejections"
+    ],
+    "null_probabilities": [
+      0.01,
+      0.03,
+      0.16,
+      0.8
+    ],
+    "null_values": [
+      0.01,
+      0.04,
+      0.2,
+      1.0
+    ]
+  },
+  "family": [
+    {
+      "column": "wb1",
+      "endpoint": "wb1_m3",
+      "key": "raw",
+      "month": 3,
+      "range": [
+        1,
+        5
+      ],
+      "source": "followup"
+    },
+    {
+      "column": "wb2",
+      "endpoint": "wb2_m3",
+      "key": "raw",
+      "month": 3,
+      "range": [
+        1,
+        5
+      ],
+      "source": "followup"
+    },
+    {
+      "column": "wb3",
+      "endpoint": "wb3_m3",
+      "key": "raw",
+      "month": 3,
+      "range": [
+        1,
+        5
+      ],
+      "source": "followup"
+    },
+    {
+      "column": "wb4",
+      "endpoint": "wb4_m3",
+      "key": "6-raw",
+      "month": 3,
+      "range": [
+        1,
+        5
+      ],
+      "source": "followup"
+    },
+    {
+      "column": "wb5",
+      "endpoint": "wb5_m3",
+      "key": "raw",
+      "month": 3,
+      "range": [
+        1,
+        5
+      ],
+      "source": "followup"
+    },
+    {
+      "column": "gpa12",
+      "endpoint": "gpa12",
+      "key": "raw",
+      "month": 12,
+      "range": [
+        0,
+        4
+      ],
+      "source": "registry"
+    }
+  ],
+  "frozen_utc": "2026-11-01T20:56:07.740133+00:00",
+  "hidden_benchmark_opened": false,
+  "id": "B9-U09-FAMILY-A1",
+  "inputs": {
+    "anchor_baseline.csv": "8ba580b70745f3e1cda663cf0c9a277a4cedfaccb870f885ffa441f036086850",
+    "anchor_followup.csv": "ab385f2fd760d5f5dd0ef75f0075b91c6e82a98270d329078c9eadcb917a972f",
+    "anchor_registry.csv": "df7761f29400ac18ea7ec6ab4f40a985e29796f12f1414e089d2781412afcd47"
+  },
+  "intervals": "Ordinary t_(1-alpha/2,15) and Bonferroni t_(1-alpha/(2*6),15); simultaneous nominal95% only to extent marginal calibration holds. No BH-selective interval or Holm CI claim.",
+  "knowledge": "Units1-8/10, introduction/outline and previous reported Unit8 results known; six endpoint family chosen for teaching after that knowledge, before new Unit9 regressions or multiplicity calculations. Not blind preregistration or confirmatory outcome prespecification. No desired effect/p-value/rejection pattern.",
+  "no_result_tuning": true,
+  "procedures": [
+    "none",
+    "bonferroni",
+    "holm",
+    "bh",
+    "by"
+  ],
+  "refusals": [
+    "missing_endpoint_p",
+    "nan_or_infinite_p",
+    "out_of_range_p",
+    "duplicate_endpoint",
+    "invalid_alpha",
+    "missing_raw_endpoint",
+    "duplicate_raw_id_wave",
+    "bad_raw_range",
+    "changed_design",
+    "lost_college_or_offer_cell",
+    "rank_or_nonpositive_se"
+  ],
+  "selection": "Lowest raw p with lexical endpoint tie rule. Report all6; selected ordinary interval is not selection-corrected; simultaneous family coverage protects any choice only under its conditions.",
+  "settings": {
+    "absolute_tolerance": 1e-09,
+    "alpha": 0.05,
+    "clusters": 16,
+    "df": 15,
+    "parameters": 17,
+    "rank_tolerance": 1e-12,
+    "relative_tolerance": 1e-08,
+    "route_seconds": 180
+  },
+  "target": "Six selected-record least-squares offer projections, one per endpoint; zero slopes two-sided. Item means treated as numerical1-5 scores, not latent effects.",
+  "world_redraw": false
+}

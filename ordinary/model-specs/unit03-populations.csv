@@ -1,0 +1,9 @@
+population,x,mass
+balanced,-1.0,0.25
+balanced,0.0,0.25
+balanced,1.0,0.25
+balanced,2.0,0.25
+shifted,-1.0,0.1
+shifted,0.0,0.2
+shifted,1.0,0.3
+shifted,2.0,0.4

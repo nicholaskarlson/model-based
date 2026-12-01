@@ -1,0 +1,23 @@
+{
+  "covariance": "Grade college RI; growth independent,student RI,independent RI+RS at baseline. ML/REML; exactzero faces; lambdas0..100; upper/unresolvedoptima refuse. Full coefficient covariance and college CR1 conditional on fitted covariance.",
+  "disclosure": "Reconstructed after unsaved October28 work disappeared. Earlier reported estimates/limits and original specification are known; not blind preregistration. No prior receipts are reused or reconstructed as historical artifacts. This fixes methods before new recovery fits.",
+  "id": "B9-U08-RECOVERY-A1",
+  "inputs": {
+    "anchor_baseline.csv": "8ba580b70745f3e1cda663cf0c9a277a4cedfaccb870f885ffa441f036086850",
+    "anchor_followup.csv": "ab385f2fd760d5f5dd0ef75f0075b91c6e82a98270d329078c9eadcb917a972f",
+    "anchor_observed_registry.csv": "28c2a43ab569f517435fbb58c0152cfdbe990012f8f91139714146483e2f6e35",
+    "anchor_participants.csv": "3708dda311ac5388800ade6fc6c73c31f9ed6b6d52c02bbf2be256ddd740dd2e",
+    "anchor_registry.csv": "df7761f29400ac18ea7ec6ab4f40a985e29796f12f1414e089d2781412afcd47"
+  },
+  "limits": "Stable score and ignorable observation assumptions; Gaussian bounded-score approximation; fixed zero intercept/slope covariance; approximate collegeCR1t15, no exact fewcluster guarantee; no causal/newcollege/fullpopulation inference, no hiddenWorlddraw.",
+  "rows": "Original five CSVs; grade Unit3 selected1116 and X=(1,part_time,prior_grade-3); growth complete5-item wellbeing with wb4=6-raw at0/3/12, no imputation/month6;16college fixed intercepts plus offer,time in years,offer*time.",
+  "settings": {
+    "absolute": 1e-09,
+    "relative": 1e-08,
+    "score": 1e-08,
+    "t15": 2.131449545559323,
+    "upper": 100,
+    "z": 1.959963984540054
+  },
+  "survey": "Original18JKn columns; validate six strata18units, deleteoneunit/inflateh/(h-1); point-centered scale1 rscale(h-1)/h; noFPC; normalinterval; unadjustedbaseweights; bounded weighted1600-roster functional."
+}

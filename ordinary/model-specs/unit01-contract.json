@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "package": "Book 9 foundation v0.1.0",
+  "created_utc": "2026-10-24T03:21:37.107728+00:00",
+  "prefit": true,
+  "knowledge_disclosure": "Author draft proposed results and supplied ordinary structural/readiness totals were read. No Book 9 count fit or hidden World value has been calculated at this freeze. This is a teaching freeze, not blind preregistration.",
+  "source_book8_commit": "7746b6eef264ee827e3672c4b2e2bfff22aec841",
+  "source_book8_tree": "3a6022ec0b5e13b80d0c819086d8cd11b737fedc",
+  "inputs": {
+    "anchor_registry.csv": "df7761f29400ac18ea7ec6ab4f40a985e29796f12f1414e089d2781412afcd47",
+    "anchor_followup.csv": "ab385f2fd760d5f5dd0ef75f0075b91c6e82a98270d329078c9eadcb917a972f",
+    "anchor_baseline.csv": "8ba580b70745f3e1cda663cf0c9a277a4cedfaccb870f885ffa441f036086850",
+    "anchor_observed_registry.csv": "28c2a43ab569f517435fbb58c0152cfdbe990012f8f91139714146483e2f6e35",
+    "anchor_participants.csv": "3708dda311ac5388800ade6fc6c73c31f9ed6b6d52c02bbf2be256ddd740dd2e"
+  },
+  "targets": {
+    "B9-D01": "College-standardized recorded cumulative-visit assigned-group difference in 1219 randomized baseline respondents; college shares Nc/1219.",
+    "B9-T01": "Finite mean offer effect on registry-recorded cumulative visits under the stated recording policy. D01 is design-unbiased under uniform balanced within-college assignment, consistency, no interference and comparable recording; complete 12-month actual visit ascertainment is not established by populated cells.",
+    "B9-D02": "Unadjusted recorded count-mean ratio and count-mean difference; equal individual weights within actual arms.",
+    "B9-D03": "Aggregate recorded visits divided by aggregate recorded enrollment months, compared as log rate ratio. Enrollment is postassignment. Descriptive contrast; not a direct or total causal rate effect.",
+    "B9-M01": "Two-group NB2 conditional mean coefficient with offset log(months), common theta and Var(Y|Z,t)=mu+mu^2/theta. Under misspecification its coefficient need not equal D03."
+  },
+  "analysis": {
+    "panels": [
+      "cumulative counts with unit exposure",
+      "rates with recorded months exposure"
+    ],
+    "methods": [
+      "Welch difference on cumulative counts",
+      "Poisson model z Wald",
+      "quasi-Poisson Pearson dispersion with n-2 df and t reference",
+      "Poisson HC1 sandwich, normal reference, n/(n-2)",
+      "NB2 handwritten likelihood, full observed information, normal reference",
+      "within-college randomization: standardized count difference and joint-null aggregate log rate ratio"
+    ],
+    "primary": "B9-D01 with a conservative Neyman variance estimate and a separate Monte Carlo sharp-null test; normal interval is approximate, not exact finite-design coverage.",
+    "permutation_count_null": "Every randomized person has the same recorded cumulative count under either offer.",
+    "permutation_rate_null": "Every randomized person has the same joint recorded count and recorded months under either offer. A zero average effect alone does not imply either sharp null.",
+    "B": 19999,
+    "tie_rule": "abs(Tdraw)>=abs(Tobserved)-1e-12",
+    "mc_p": "(extreme+1)/(B+1)",
+    "mcse": "sqrt((extreme/B)*(1-extreme/B)/B)",
+    "assignment_storage": "ASCII 0/1 mask per draw, sorted student_id columns, gzip mtime zero; preserve actual college offer totals.",
+    "assignment_generation": "SHA256 domain B9-U01-ASSIGN-v1; indexed Fisher-Yates with unbiased rejection of 64-bit integer modulo tails; single frozen draw set, not a World draw.",
+    "nb2": "eta0,eta1,log(theta); starts log(sumY/sumExposure) in each arm and logtheta -1,0,1; admissible logtheta [-8,8]; reject boundary and nonpositive observed information. NumPy damped Newton; scalar Python nested score roots/profile golden search; R handwritten likelihood BFGS plus Newton score polish.",
+    "max_iterations": 200,
+    "scaled_score_limit": 1e-08,
+    "relative_tolerance_estimates_loglik": 1e-08,
+    "relative_tolerance_standard_errors": 1e-06,
+    "absolute_tolerance": 1e-09,
+    "confidence_level": 0.95,
+    "no_additional_r_packages": true,
+    "diagnostics": [
+      "Pearson conditional dispersion n-2",
+      "sum exp(-individual fitted mean) zeros",
+      "NB2 fitted zero expectations",
+      "unconditional var/mean labeled descriptive",
+      "zero share and top ceiling(N/10) share"
+    ]
+  },
+  "refusals": [
+    "duplicate/missing IDs",
+    "college or offer join mismatch",
+    "negative/noninteger/missing counts",
+    "nonpositive or missing exposures",
+    "all-zero arm",
+    "invalid assignment masks/counts",
+    "nonconverged NB2 or boundary profile",
+    "singular information"
+  ],
+  "hidden_inputs": false,
+  "new_world_draws": 0,
+  "not_implemented_in_this_cycle": [
+    "Unit 5 ordinal pilot",
+    "Unit 10 simulation pilot",
+    "later units and extensions",
+    "hidden benchmarks/reveal",
+    "live public site",
+    "production candidates"
+  ]
+}

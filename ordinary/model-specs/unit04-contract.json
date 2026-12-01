@@ -1,0 +1,131 @@
+{
+  "case": "unit04",
+  "estimation": {
+    "derivatives": "Score X transpose(y-p); negative Hessian/information X transpose diag(p*(1-p)) X; strict positive information, scaled score <=1e-11, finite objective/parameters. No arbitrary pseudo-count, ridge, Firth or clipping alternative is used.",
+    "finite_existence_certificate": "Before any finite-MLE success, require full predictor rank among EXACT distinct design profiles that contain BOTH outcomes. A weak separating direction must be zero on each mixed profile; full span forces it to be zero. This sufficient certificate proves finite unique MLE here. It is intentionally conservative: if absent, refuse as certificate unavailable, without claiming all such data are separated. General separation LP/Firth alternatives are mapped, not silently implemented.",
+    "main_solvers": "Independent NumPy damped Newton; scalar coordinate score bisection to a stationary solution; actual base-R handwritten objective optimized by nlm with independent score refinement. Frozen iteration and halving budgets bound each route.",
+    "objective": "sum y*eta-log(1+exp(eta)), evaluated by stable softplus. No binomial combinatorial term is needed for individual binary labels.",
+    "starts": [
+      0.0,
+      0.5,
+      -0.5
+    ]
+  },
+  "fixtures": {
+    "boundary_policy": "Report explicit complete/quasi status with exact direction/margins and LL path. Coefficients/SE for nonexistent finite MLE stay blank. Production finite fit must refuse both. This is a proven fixture classification, not a general LP solver.",
+    "complete": "x=-2,-1,1,2; y=0,0,1,1. Direction(intercept0,slope1), all signed margins>0; likelihood supremum0, no finite slope.",
+    "quasi": "x=-1,0,0,1; y=0,0,1,1. Same direction gives2 strict and2 tied margins; LL supremum=-2log2, slope infinite.",
+    "regular": "Ten x=0 rows with2 events and ten x=1 rows with4 events; finite hand-check MLE.",
+    "separation_path": [
+      0.0,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0
+    ]
+  },
+  "frozen_before_any_binary_regression": true,
+  "hypothetical": {
+    "calculations": "Transform each stratum odds by OR, then average risks with shared masses before computing marginal OR/RR/RD. Constant conditional OR and different RD may coexist. Changed adjusted odds alone does not prove confounding.",
+    "conditional_odds_ratio": 2.0,
+    "offer_independent_of_stratum": true,
+    "risk_control": [
+      0.1,
+      0.4
+    ],
+    "stratum_masses": [
+      0.5,
+      0.5
+    ]
+  },
+  "inputs": {
+    "anchor_baseline.csv": "8ba580b70745f3e1cda663cf0c9a277a4cedfaccb870f885ffa441f036086850",
+    "anchor_observed_registry.csv": "28c2a43ab569f517435fbb58c0152cfdbe990012f8f91139714146483e2f6e35",
+    "anchor_participants.csv": "3708dda311ac5388800ade6fc6c73c31f9ed6b6d52c02bbf2be256ddd740dd2e"
+  },
+  "interaction": {
+    "calibration": "Fixed predicted-probability bins [0,.1),[.1,.2),[.2,1]. Report counts, observed events and expected events from the same fitted data. Empty bins retain blank rates. No chi-square calibration claim, predictive validation or model selection.",
+    "curves": "41 fixed prior values2+.05*j; first_gen fixed0 in plots, P=0/1 and offer0/1 for all three models. Report probabilities and conditional OR/RD/RR at each profile, no clipping. Within-roster attendance standardization uses each attendance roster, whose covariate composition differs.",
+    "diagnostic": "Nested working LR=2*(ell_interaction-ell_adjusted), nominal chi-square1 tail; HC1 Wald for the interaction reported separately. No p-value based model selection or multiple subgroup discovery claim.",
+    "term": "offer*part_time only; no outcome-driven choice. Adjusted common OR versus interaction fit, both retained. Conditional offer OR at P=0 is exp(beta_offer), at P=1 is exp(beta_offer+beta_interaction)."
+  },
+  "models": {
+    "adjusted": [
+      "intercept",
+      "offer",
+      "prior_centered",
+      "part_time",
+      "first_gen"
+    ],
+    "interaction": [
+      "intercept",
+      "offer",
+      "prior_centered",
+      "part_time",
+      "first_gen",
+      "offer_part_time"
+    ],
+    "unadjusted": [
+      "intercept",
+      "offer"
+    ]
+  },
+  "observation": "Same canonical withdrawal-before-transfer endpoint as Unit 2. Known transfer is an endpoint nonevent, not continued enrollment. Consent-withdrawn labels remain blank. Analyze known labels only. No legacy registry outcomes, postassignment sessions/uptake/mode/exposure, exit grades, survey weights or hidden inputs enter fitting.",
+  "prior_knowledge": "Units 1/2/3/5/10 and draft claims are known. Canonical endpoint has 173 recorded withdrawals among 1208 known labels in 1219 randomized respondents, with eleven unknown (7 control,4 offered). Complete baseline prior_grade, part_time and first_gen fields are structurally available. No blind preregistration claimed and no proposed odds ratio, risk difference or interaction result is a value to reproduce.",
+  "question": "How does mentoring offer relate to recorded twelve-month withdrawal before competing transfer, and how do odds, standardized risks and observation limits change the claim?",
+  "refusals": [
+    "duplicate/missing/blank IDs",
+    "respondent/college/offer join mismatch",
+    "unknown outcome replaced or known label blank",
+    "contradictory exit or horizon",
+    "invalid baseline covariates",
+    "rank/certificate unavailable",
+    "nonpositive or singular information",
+    "nonconvergence/budget/guard exhaustion",
+    "nonpositive transformed contrast variance",
+    "invalid standardization weights/population"
+  ],
+  "schema_version": 1,
+  "settings": {
+    "center": 3.0,
+    "coefficient_guard": 60.0,
+    "grid_points": 41,
+    "grid_start": 2.0,
+    "grid_step": 0.05,
+    "information_floor": 1e-10,
+    "max_halvings": 45,
+    "max_iterations": 120,
+    "rank_tolerance": 1e-10,
+    "score_tolerance": 1e-11,
+    "z": 1.959963984540054
+  },
+  "sources": [
+    "https://doi.org/10.1093/biomet/71.1.1",
+    "https://doi.org/10.1214/ss/1009211805",
+    "https://www.stat.math.ethz.ch/R-manual/R-patched/RHOME/library/stats/html/glm.html"
+  ],
+  "standardization": {
+    "limits": "Actual offer assignment was within college. This simple working regression omits college effects; no randomization-based interval, repaired missingness, causal effect or new-college coverage is claimed. A causal upgrade needs a design-respecting identification/observation link, correct relevant regression/positivity/consistency/no interference, and suitable dependence/sampling uncertainty.",
+    "populations": [
+      "all",
+      "full_time",
+      "part_time"
+    ],
+    "uncertainty": "Condition on the empirical standardization X/weights. Joint delta gradients for q0,q1 propagate their fitted covariance; risk intervals use logit scale, RR/marginalOR use log scale, RD uses untruncated identity scale. Report both inverse-information and row HC1 n/(n-k) covariance. Cov(q0,q1) is retained. No uncertainty for resampling X, outcome observation or college sampling is added.",
+    "weights": "Within each specified original baseline roster subset, each row weight=1/N_subset. Both offer predictions reuse those exact rows and weights. No arm-specific or post-observation X weighting."
+  },
+  "targets": {
+    "B9-B04": "Logical realized arm-risk/RD bounds from actual randomized arm rosters with eleven unknown labels free. Not sampling confidence intervals or finite treatment-effect bounds.",
+    "B9-H04": "Separate exact hypothetical balanced covariate/offer probability table: conditional OR=2 in both strata, with known marginal risks/OR and RD interaction on an absolute scale. No confounding by construction, no simulation/World draw.",
+    "B9-L04": "Conditional working logistic coefficients among baseline respondents with known canonical endpoint. Independent Bernoulli working likelihood, not automatic causal or all-roster parameters.",
+    "B9-S04": "Fixed-roster model standardization: average both offer predictions over the SAME original1219 baseline covariate rows (or original attendance-subgroup rows) with equal row weights. These project a known-record regression to roster X; they do not assign missing labels or identify full-roster outcome risks by themselves."
+  },
+  "tolerances": {
+    "absolute": 1e-09,
+    "integers": "exact counts, inclusion, certificate rank and flags; no widening after disagreement",
+    "relative": 1e-08
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "diagnostics": {
+    "additivity": "2(ll_group_PO-ll_additive_PO), asymptotic chi-square1",
+    "caveat": "Selected working independent-row reference, dense interior cells. A mode shift need not fail this check. Threshold-specific odds ratios are descriptive and correlated, not eight independent tests.",
+    "parallel_shape": "2(ll_saturated-ll_group_PO), asymptotic chi-square9; permits offer/mode interaction, so not an omnibus test of additive mean restrictions"
+  },
+  "estimands": {
+    "B9-B05": "Worst-case bounds on full-randomized-roster Pr(st2>=4) by assignment, and its arm difference, with unobserved item responses free in 1..5.",
+    "B9-D05": "Observed raw 4x5 category proportions and threshold-specific paper/online higher-category odds ratios separately by offer.",
+    "B9-O05": "Additive proportional-odds conditional higher-category odds ratio exp(beta_offer), exp(gamma_paper) in the selected observed-item population under a working independent-row likelihood. Descriptive association, not an identified randomized total effect."
+  },
+  "fixture": "Four distinct artificial cells each contain category counts 1,2,4,2,1. MLE slopes zero; cumulative thresholds logit(.1,.3,.7,.9), exact likelihood 4*sum counts*log(counts/10). Separate hand fixture, no World draw.",
+  "frozen_at_utc": "2026-10-24T18:15:57.949416+00:00",
+  "hidden_benchmarks_accessed": false,
+  "input": "The five original ordinary CSVs unchanged; join baseline roster, participant college, and all 3-month followup records by student_id.",
+  "model": "logit Pr(Y<=k|Z,P)=alpha_k-beta*Z-gamma*P, k1..4; alpha increasing. P1=paper. No separate intercept or college effects.",
+  "models": {
+    "additive_PO": {
+      "parameters": 6,
+      "slopes": 2,
+      "thresholds": 4
+    },
+    "four_group_PO": {
+      "coding": "reference offer0 online; dummies offer0 paper,offer1 online,offer1 paper",
+      "parameters": 7,
+      "slopes": 3,
+      "thresholds": 4
+    },
+    "saturated": {
+      "loglik": "sum n_gj log(n_gj/n_g)",
+      "parameters": 16
+    }
+  },
+  "new_world_draws": 0,
+  "numerics": {
+    "absolute_score_limit": 1e-07,
+    "absolute_tolerance": 1e-09,
+    "base_R": "handwritten likelihood and analytic scores; nlm on log-gap parameters and independent score/information refinement; no add-on packages",
+    "confidence": "normal 95%, z=1.959963984540054; working model, not cluster-robust",
+    "max_abs_parameter": 30,
+    "max_iterations": 500,
+    "min_threshold_gap": 1e-07,
+    "numpy": "direct natural-parameter damped Newton, analytic gradient and observed Hessian",
+    "refusals": "missing/duplicate IDs; mismatch offers/colleges; invalid categories or modes; missing response consistency; declared dense 4x5 cells not all positive; nonconvergence; nonpositive information; boundaries. No automatic category merging.",
+    "relative_tolerance_SE": 1e-06,
+    "relative_tolerance_estimates": 1e-08,
+    "starts": [
+      [
+        0,
+        0
+      ],
+      [
+        0.2,
+        -0.2
+      ],
+      [
+        -0.2,
+        0.2
+      ]
+    ],
+    "stdlib": "log-gap threshold parameterization, inverse BFGS; final natural-score root refinement with central-difference Jacobian and own Gaussian elimination"
+  },
+  "outcome": "st2 raw ordered categories 1..5, higher means more of the stated stress item; no reversal. wb4/st4 reversal is described but no full score is fitted.",
+  "prior_knowledge": "Outline flags a possible paper-mode shift in st2. No Book 9 ordinal likelihood fit has yet been run in this work cycle. Data schema and source counts are known. No result or p value is a target.",
+  "question": "How do observed three-month st2 category distributions differ with offer and response mode, and does one common cumulative odds shift describe them?",
+  "scope": "One primary item chosen before fitting; not ten independent treatment claims, not a stress-scale or latent-score effect.",
+  "selection": "Use recorded 3-month respondents with observed st2 and mode online/paper. Report every randomized ID, both response/item inclusion rates, raw category cells and worst-case full-roster high-category bounds. No missing-item imputation.",
+  "unit": 5
+}

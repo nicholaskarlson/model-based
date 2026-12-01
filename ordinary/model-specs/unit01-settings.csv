@@ -1,0 +1,13 @@
+key,value
+population_n,1219
+colleges_n,16
+permutations,19999
+confidence,0.95
+logtheta_lower,-8
+logtheta_upper,8
+max_iterations,200
+score_limit,1e-08
+tie_tolerance,1e-12
+estimate_rtol,1e-08
+se_rtol,1e-06
+atol,1e-09

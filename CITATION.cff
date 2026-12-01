@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the v0.10.0-review.1 release and its public commit; this is a ten-unit working review."
+title: "Model-Based Reasoning with Statistics ordinary numerical companion"
+type: software
+authors:
+  - family-names: Karlson
+    given-names: Nicholas Elliott
+version: "0.10.0-review.1"
+repository-code: "https://github.com/nicholaskarlson/model-based"
+license:
+  - MIT
+  - CC-BY-4.0

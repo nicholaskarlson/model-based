@@ -1,0 +1,14 @@
+{
+  "source": "checked unit03-curves.csv and unit03-bins.csv",
+  "inputs": {
+    "unit03-curves.csv": "e15937c7cef0ab5a701f1f894f5d1d0f0565a9a95b66cd251067f3104162268c",
+    "unit03-bins.csv": "76da1118202a4e78c4216c237ddf3e02ebb94ce4d43032443d325efca9b4961f"
+  },
+  "panels": [
+    "additive/flexible mean grid",
+    "fixed residual-bin means, group/additive"
+  ],
+  "uncertainty_shown": false,
+  "hidden_inputs": false,
+  "new_world_draws": 0
+}

@@ -1,0 +1,114 @@
+{
+  "case": "unit03",
+  "covariance": {
+    "classical": "SSE/(n-k) * (X transpose X)^-1",
+    "hc0": "A^-1 B A^-1 where A=X transpose X, B=sum e_i^2 x_i x_i transpose",
+    "hc1": "n/(n-k) * HC0. No leverage HC2/HC3 or cluster correction silently added.",
+    "limits": "Row independence or suitable weak dependence is needed for row-based sampling interpretation; clustering, selection and wrong scientific targets are not repaired. For random regressors under mean misspecification the projection can retain a descriptive pseudo-target under finite moments/nonsingular bread. Fixed-X bias has a different target and is illustrated separately.",
+    "reference": "Both displayed classical and HC1 intervals use frozen normal z to isolate covariance changes, not exact t intervals. No claim of finite-sample or sixteen-college validity."
+  },
+  "diagnostics": {
+    "bins": "prior<2.75, 2.75<=prior<3.25, prior>=3.25; refuse empty group/bin combinations; raw coverage of grid is reported rather than clipped.",
+    "joint_wald": "Flexible coefficients indices 3/4; W=b transpose V_HC1_sub^-1 b. Approximate chi-square_2 tail exp(-W/2), row-based descriptive diagnostic, no multiplicity-adjusted or causal claim.",
+    "predictions": "41 fixed prior values 2+.05*j for j=0..40, two groups and all three models; no clipping to [0,4]. Flag any outside observed group range or response bounds.",
+    "prespecified": "Report all group counts/means/SDs and ceilings, coefficient/covariance rows, normal-equation residuals, maximum leverage, residual RMS, prior-grade ranges, all residual-bin mean/RMS summaries for both groups and three fixed prior bins, fixed mean curves, and the flexible model joint HC1 Wald test of quadratic and interaction terms. Do not select a final model by the test or suppress a passing result."
+  },
+  "estimation": "Ordinary unweighted least squares. Gaussian working MLE coefficients equal OLS; working sigma_MLE^2=SSE/n, displayed conventional s^2=SSE/(n-k). Quasi-score with identity mean and constant working variance gives same coefficients without normal errors; this does not imply all quasi-likelihood variance choices have same pseudo-target.",
+  "frozen_before_any_grade_fit": true,
+  "hypothetical": {
+    "fixed_design": "One row at each x per block, m independent blocks for m=1,4,25 (N=4m). Each block linear intercept is independently refit for all16 sign patterns. Exact expected intercept/variance/MSE from enumeration. The all-block OLS intercept is the average of block intercepts: variance divides by m, bias for true mean at zero remains. No Monte Carlo approximation or population-confidence claim.",
+    "mean": "1+.4*x+.3*x*x",
+    "noise": "Two equally likely values +/-sqrt(variance) independently; all sixteen four-point error patterns enumerated, no RNG.",
+    "populations": {
+      "balanced": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "shifted": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ]
+    },
+    "projection": "Weighted population normal equations for intercept/slope and quadratic coefficients, using fixed masses. Compute sandwich and classical per-observation asymptotic covariance for iid random-X draws from each law; not the fixed-design variance.",
+    "variance": ".04*(1+x*x)",
+    "x": [
+      -1.0,
+      0.0,
+      1.0,
+      2.0
+    ]
+  },
+  "inputs": {
+    "anchor_baseline.csv": "8ba580b70745f3e1cda663cf0c9a277a4cedfaccb870f885ffa441f036086850",
+    "anchor_participants.csv": "3708dda311ac5388800ade6fc6c73c31f9ed6b6d52c02bbf2be256ddd740dd2e",
+    "anchor_registry.csv": "df7761f29400ac18ea7ec6ab4f40a985e29796f12f1414e089d2781412afcd47"
+  },
+  "models": {
+    "additive": [
+      "intercept",
+      "part_time",
+      "prior_centered"
+    ],
+    "flexible": [
+      "intercept",
+      "part_time",
+      "prior_centered",
+      "prior_centered_squared",
+      "part_time_prior_centered"
+    ],
+    "group": [
+      "intercept",
+      "part_time"
+    ]
+  },
+  "observation": "Use only nonblank gpa12; no gpa_at_exit substitution, zero imputation, withdrawal recoding, weighting by survey/replicate weights or use of mentoring sessions as attendance. Full-time/part-time attendance means participants.part_time, not sessions_attended. All original rows and raw strings are retained in a person audit.",
+  "population": "Unweighted archived nonblank GPA12 records among randomized baseline respondents. Part-time is a baseline observational characteristic, not randomized. No generalization to all invited students, new colleges, missing/undefined grades or causal enrollment effects.",
+  "prior_knowledge": "Original draft proposes equal group SD about .55 and matching standard errors. Structural audit already knows 1219 baseline respondents, 1116 nonblank GPA12 rows, 719 full-time and 397 part-time observed grades, complete prior grades, and no GPA12 for eleven consent-withdrawn records. Existing Units 1/2/5/10 results are known. This is a disclosed prefit contract, not blind preregistration; no draft numerical claim is a target to reproduce.",
+  "question": "How do recorded twelve-month grades differ between full-time and part-time baseline respondents, and what do Gaussian working fits and row sandwiches retain under misspecification?",
+  "refuse": [
+    "duplicate/missing join IDs",
+    "college/respondent/design mismatch",
+    "nonbinary part_time",
+    "nonfinite or outside0..4 prior/GPA",
+    "consent-withdrawn nonblank grade",
+    "empty group/bin",
+    "nonfull-rank or illconditioned model",
+    "n<=k",
+    "zero/nonfinite residual variance",
+    "nonpositive contrast variance",
+    "invalid hypothetical masses/variance"
+  ],
+  "schema_version": 1,
+  "settings": {
+    "bin_lower": 2.75,
+    "bin_upper": 3.25,
+    "center": 3.0,
+    "grid_points": 41,
+    "grid_start": 2.0,
+    "grid_step": 0.05,
+    "rank_tolerance": 1e-11,
+    "score_tolerance": 1e-09,
+    "z": 1.959963984540054
+  },
+  "sources": [
+    "https://doi.org/10.2307/1912934",
+    "https://doi.org/10.2307/1912526",
+    "https://www.stat.berkeley.edu/~census/mlesan.pdf",
+    "https://doi.org/10.1093/biomet/61.3.439"
+  ],
+  "targets": {
+    "B9-A03": "Adjusted model contrast: group/additive coefficient on part-time; flexible contrast at prior_grade=3 and averaged across the fixed observed prior-grade distribution. Distinct fitted approximations, no causal interpretation.",
+    "B9-D03G": "Finite observed-record mean GPA12 for part-time minus full-time, unweighted.",
+    "B9-H03": "Exactly specified hypothetical law: true mean at x=0 versus linear-projection prediction; independent fixed-design repeated errors for exact bias/variance/MSE, not Tonmick latent truth.",
+    "B9-M03": "Least-squares linear projection coefficients for the declared selected-record working population; under random-row regularity this is the Gaussian QMLE pseudo-true projection, not necessarily the conditional mean or causal effect."
+  },
+  "tolerances": {
+    "absolute": 1e-09,
+    "integers": "exact counts/inclusion/flags; no tolerance widening after disagreement",
+    "relative": 1e-08
+  }
+}

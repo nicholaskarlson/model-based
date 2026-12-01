@@ -1,0 +1,12 @@
+key,value
+center,3.0
+z,1.959963984540054
+score_tolerance,1e-11
+rank_tolerance,1e-10
+information_floor,1e-10
+max_iterations,120
+max_halvings,45
+grid_start,2.0
+grid_step,0.05
+grid_points,41
+coefficient_guard,60.0

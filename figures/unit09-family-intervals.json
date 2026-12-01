@@ -1,0 +1,8 @@
+{
+  "input": "ordinary/expected-results/unit09-endpoints.csv",
+  "input_sha256": "4631c170c174ed8a2e818a3af2f2514cf0949e0bb220b5af2aa6787a64127325",
+  "ordinary": "approximate t15 95%",
+  "simultaneous": "Bonferroni six-member family, nominal95% given marginal calibration",
+  "same_score_meaning_across_endpoints": false,
+  "production_candidate": false
+}

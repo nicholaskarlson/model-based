@@ -1,0 +1,5 @@
+scheme,units,attempted,nonstudentizable,original,original_se,exact_bootstrap_mean,exact_bootstrap_variance
+regular_mean/row,3,27,3,2.3333333333333335,0.8819171036881969,2.3333333333333335,0.5185185185185185
+degenerate_resamples/row,4,256,82,1.0,1.0,1.0,0.75
+unequal_colleges/college_pooled,3,27,3,2.5,0.75,2.5185185185185186,0.4474197250916827
+unequal_colleges/college_equal,3,27,3,2.6666666666666665,0.881917103688197,2.6666666666666665,0.5185185185185185

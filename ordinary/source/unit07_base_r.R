@@ -1,0 +1,55 @@
+# Actual base R: direct sample moments, independent replacement/assignment loops,
+# base normal inversion and explicit fractional order-statistic interpolation.
+args<-commandArgs(TRUE);root<-args[1];out<-args[2];options(digits=17)
+need<-function(x,msg)if(!isTRUE(x))stop(msg)
+read<-function(p)read.csv(file.path(root,p),colClasses='character',check.names=FALSE,stringsAsFactors=FALSE,na.strings=NULL)
+write_rows<-function(path,x){d<-if(is.data.frame(x))x else do.call(rbind,lapply(x,function(r)as.data.frame(r,check.names=FALSE,stringsAsFactors=FALSE)));write.table(d,path,row.names=FALSE,col.names=TRUE,quote=FALSE,sep=',',na='')}
+append_row<-function(x,r)c(x,list(r))
+quant<-function(x,p){a<-sort(x);h<-(length(a)-1)*p;i<-floor(h)+1;f<-h-floor(h);a[i]*(1-f)+a[min(i+1,length(a))]*f}
+estimate<-function(kind,n,s){m<-length(s);need(m>=2&&length(n)==m&&all(n>0)&&all(is.finite(s)),'sampling units');if(kind %in% c('row','college_equal')){q<-s/n;return(c(mean(q),sqrt(sum((q-mean(q))^2)/(m*(m-1)))))};v<-sum(s)/sum(n);c(v,sqrt(m/(m-1)*sum((s-v*n)^2))/sum(n))}
+jackknife<-function(kind,n,s)vapply(seq_along(s),function(i)estimate(kind,n[-i],s[-i])[1],numeric(1))
+replicas<-function(kind,n,s,ix){theta<-estimate(kind,n,s)[1];lapply(seq_len(nrow(ix)),function(b){a<-ix[b,]+1;e<-estimate(kind,n[a],s[a]);ok<-as.integer(is.finite(e[2])&&e[2]>0);list(scheme=kind,draw=b,estimate=e[1],se=e[2],studentizable=ok,pivot=if(ok)(e[1]-theta)/e[2] else '',sample_people=sum(n[a]),distinct_units=length(unique(a)))})}
+intervals<-function(name,theta,se,reps,jack){B<-length(reps);vv<-vapply(reps,function(r)r$estimate,numeric(1));lo<-quant(vv,.025);hi<-quant(vv,.975);rr<-list()
+ add<-function(method,l,u,status='available',pl='',pu='')rr[[length(rr)+1]]<<-list(scheme=name,method=method,estimate=theta,lower=l,upper=u,status=status,prob_lower=pl,prob_upper=pu)
+ if(se>0)add('analytic_normal',theta-1.959963984540054*se,theta+1.959963984540054*se) else add('analytic_normal','','','nonpositive_original_se')
+ add('percentile',lo,hi,pl=.025,pu=.975);add('basic',2*theta-hi,2*theta-lo,pl=.025,pu=.975);valid<-sum(vapply(reps,function(r)r$studentizable,numeric(1)))
+ if(se>0&&valid==B){pv<-vapply(reps,function(r)r$pivot,numeric(1));add('studentized',theta-quant(pv,.975)*se,theta-quant(pv,.025)*se,pl=.025,pu=.975)}else add('studentized','','','nonpositive_se_retained')
+ less<-sum(vv<theta-1e-12);ties<-sum(abs(vv-theta)<=1e-12);prop<-(less+.5*ties)/B;acc<-z0<-pl<-pu<-'';status<-'available';d<-mean(jack)-jack;v<-sum(d^2)
+ if(v<=0)status<-'zero_jackknife_variation' else acc<-sum(d^3)/(6*v^1.5)
+ if(!(prop>0&&prop<1))status<-'bias_probability_boundary' else z0<-qnorm(prop)
+ if(status=='available'){den<-1-acc*(z0+qnorm(c(.025,.975)));if(min(den)<=0)status<-'bca_denominator_boundary' else{p<-pnorm(z0+(z0+qnorm(c(.025,.975)))/den);pl<-p[1];pu<-p[2];if(!(1/B<=pl&&pl<pu&&pu<=1-1/B))status<-'bca_unresolved_tail'}}
+ if(status=='available')add('bca',quant(vv,pl),quant(vv,pu),pl=pl,pu=pu) else add('bca','','',status,pl,pu)
+ list(rows=rr,details=list(attempted=B,studentizable=valid,nonstudentizable=B-valid,less=less,ties=ties,bias_probability=prop,z0=z0,acceleration=acc,bca_status=status,bca_p_lower=pl,bca_p_upper=pu),influence=d)
+}
+b<-read('data/anchor_baseline.csv');p<-read('data/anchor_participants.csv');g<-read('data/anchor_registry.csv');cfgdf<-read('model-specs/unit07-settings.csv');cfg<-as.list(setNames(as.numeric(cfgdf$value),cfgdf$key))
+need(cfg$bootstrap_draws==1999&&cfg$permutations==19999&&cfg$people==1219&&cfg$observed_grades==1116&&cfg$colleges==16&&cfg$alpha==.05&&cfg$tie_tolerance==1e-12,'fixed budget/settings')
+for(a in list(b,p,g))need(!anyDuplicated(a$student_id),'duplicate ID')
+need(setequal(b$student_id,g$student_id)&&setequal(b$student_id,p$student_id[p$responded_baseline=='1']),'respondent join');b<-b[order(b$student_id),];p<-p[match(b$student_id,p$student_id),];g<-g[match(b$student_id,g$student_id),]
+need(all(b$college_id==p$college_id)&&all(b$offer %in% c('0','1')),'college/offer');included<-as.integer(g$gpa12!='');grade<-suppressWarnings(as.numeric(g$gpa12));yy<-as.numeric(g$visits_12);tt<-as.numeric(g$months_enrolled)
+need(all(is.finite(grade[included==1]))&&all(grade[included==1]>=0&grade[included==1]<=4)&&!any(included==1&g$exit_type=='consent_withdrawn'),'grade/consent')
+need(all(is.finite(yy))&&all(yy==floor(yy))&&all(yy>=0&yy<=10000)&&all(is.finite(tt))&&all(tt>0&tt<=12),'count/exposure');need(nrow(b)==1219&&sum(included)==1116,'roster/observed count');ids<-sort(unique(b$college_id));need(length(ids)==16,'sixteen colleges')
+people<-data.frame(student_id=b$student_id,college_id=b$college_id,offer=b$offer,gpa12=g$gpa12,visits_12=g$visits_12,months_enrolled=g$months_enrolled,included=included,check.names=FALSE)
+colleges<-lapply(ids,function(cid){a<-which(b$college_id==cid);v<-grade[a][included[a]==1];n1<-sum(b$offer[a]=='1');need(length(v)>1&&n1>1&&n1<length(a)-1,'empty college/arm');list(college_id=cid,roster=length(a),offered=n1,observed=length(v),grade_sum=sum(v),grade_mean=mean(v))})
+tape<-function(name,n){z<-gzfile(file.path(root,'primitives',paste0('unit07-',name,'-indices.csv.gz')),'rt');on.exit(close(z));d<-read.csv(z,colClasses='character',check.names=FALSE);need(identical(names(d),c('draw_id','indices')),'bootstrap tape schema');need(nrow(d)==1999&&identical(d$draw_id,as.character(1:1999)),'bootstrap attempted budget/sequence');a<-lapply(d$indices,function(x){v<-strsplit(x,';',fixed=TRUE)[[1]];need(length(v)==n&&all(grepl('^(0|[1-9][0-9]*)$',v)),'bootstrap index spelling');q<-as.numeric(v);need(all(q>=0&q<n),'bootstrap index domain');q});do.call(rbind,a)}
+rowix<-tape('row',1116);colix<-tape('college',16);values<-list('roster/N'=1219,'roster/observed'=1116,'roster/missing'=103,'roster/colleges'=16)
+put<-function(key,val)values[[key]]<<-val
+targets<-rep<-ints<-jacks<-stable<-list();grades<-grade[included==1]
+for(kind in c('row','college_pooled','college_equal')){
+ n<-if(kind=='row')rep(1,length(grades)) else vapply(colleges,function(r)r$observed,numeric(1));s<-if(kind=='row')grades else vapply(colleges,function(r)r$grade_sum,numeric(1));ix<-if(kind=='row')rowix else colix;e<-estimate(kind,n,s);theta<-e[1];se<-e[2];jack<-jackknife(kind,n,s);rr<-replicas(kind,n,s,ix);ii<-intervals(kind,theta,se,rr,jack);vv<-vapply(rr,function(r)r$estimate,numeric(1));tar<-c(list(scheme=kind,units=length(n),estimate=theta,analytic_se=se,bootstrap_mean=mean(vv),bootstrap_bias=mean(vv)-theta,bootstrap_se=sd(vv)),ii$details);targets<-append_row(targets,tar);rep<-c(rep,rr);ints<-c(ints,ii$rows)
+ for(i in seq_along(jack))jacks<-append_row(jacks,list(scheme=kind,index=i-1,deleted_estimate=jack[i],influence=ii$influence[i]))
+ for(segment in c('all','first999','last1000')){v<-switch(segment,all=vv,first999=vv[1:999],last1000=vv[1000:1999]);stable<-append_row(stable,list(scheme=kind,segment=segment,attempted=length(v),bootstrap_se=sd(v),percentile_lower=quant(v,.025),percentile_upper=quant(v,.975)))}
+ for(k in setdiff(names(tar),c('scheme','bca_status')))if(tar[[k]]!='')put(paste('bootstrap',kind,k,sep='/'),tar[[k]])
+ for(r in ii$rows)if(r$status=='available')for(k in c('lower','upper'))put(paste('interval',kind,r$method,k,sep='/'),r[[k]])
+}
+groups<-lapply(ids,function(cid)which(b$college_id==cid));off<-vapply(colleges,function(r)r$offered,numeric(1))
+assignment<-function(a){d<-0;for(j in seq_along(groups)){i<-groups[[j]];k<-off[j];need(sum(a[i])==k,'college offer total');s1<-sum(yy[i]*a[i]);d<-d+length(i)/length(yy)*(s1/k-(sum(yy[i])-s1)/(length(i)-k))};s1<-sum(yy*a);t1<-sum(tt*a);need(s1>0&&s1<sum(yy)&&t1>0&&t1<sum(tt),'rate statistic undefined');c(d,log((s1/t1)/((sum(yy)-s1)/(sum(tt)-t1))))}
+observed<-assignment(as.integer(b$offer));z<-gzfile(file.path(root,'primitives/unit01-assignments.csv.gz'),'rt');d<-read.csv(z,colClasses='character',check.names=FALSE);close(z);need(identical(names(d),c('draw_id','assignment'))&&nrow(d)==19999&&identical(d$draw_id,as.character(1:19999)),'assignment schema/budget');perms<-list();ext<-c(0,0)
+for(i in seq_len(nrow(d))){v<-strsplit(d$assignment[i],'',fixed=TRUE)[[1]];need(length(v)==1219&&all(v %in% c('0','1')),'assignment domain');a<-as.integer(v);v<-assignment(a);flags<-as.integer(abs(v)>=abs(observed)-1e-12);ext<-ext+flags;perms<-append_row(perms,list(draw=i,count=v[1],log_rate_ratio=v[2],extreme_count=flags[1],extreme_rate_joint=flags[2]))}
+for(k in 1:2){name<-c('count','rate_joint')[k];v<-list(observed=observed[k],draws=19999,extreme=ext[k],p=(ext[k]+1)/20000,mcse=sqrt((ext[k]/19999)*(1-ext[k]/19999)/19999));for(a in names(v))put(paste('permutation',name,a,sep='/'),v[[a]])}
+f<-read('model-specs/unit07-fixtures.csv');fd<-fi<-fm<-toy<-list()
+for(k in 1:4){name<-c('regular_mean','degenerate_resamples','unequal_colleges','unequal_colleges')[k];kind<-c('row','row','college_pooled','college_equal')[k];a<-f[f$case==name,];groups0<-lapply(sort(unique(as.integer(a$college))),function(g)as.numeric(a$y[a$college==as.character(g)]));n<-if(kind=='row')rep(1,length(groups0[[1]])) else vapply(groups0,length,integer(1));s<-if(kind=='row')groups0[[1]] else vapply(groups0,sum,numeric(1));m<-length(n);ix<-as.matrix(expand.grid(rep(list(0:(m-1)),m)))[,m:1,drop=FALSE];e<-estimate(kind,n,s);rr<-replicas(kind,n,s,ix);label<-paste(name,kind,sep='/');for(i in seq_along(rr))rr[[i]]$scheme<-label;ii<-intervals(label,e[1],e[2],rr,jackknife(kind,n,s));fd<-c(fd,rr);fi<-c(fi,ii$rows);vv<-vapply(rr,function(r)r$estimate,numeric(1));mom<-list(scheme=label,units=m,attempted=length(vv),nonstudentizable=ii$details$nonstudentizable,original=e[1],original_se=e[2],exact_bootstrap_mean=mean(vv),exact_bootstrap_variance=mean((vv-mean(vv))^2));fm<-append_row(fm,mom);for(a in setdiff(names(mom),'scheme'))put(paste('fixture',label,a,sep='/'),mom[[a]])}
+for(law in c('within_college','unrestricted')){assigns<-if(law=='within_college'){do.call(rbind,lapply(0:1,function(a)do.call(rbind,lapply(0:1,function(b)c(a,1-a,b,1-b)))))}else{pairs<-combn(1:4,2);t(vapply(seq_len(ncol(pairs)),function(i)as.integer(1:4 %in% pairs[,i]),integer(4)))};extreme<-0;yy0<-c(0,1,2,4);for(i in seq_len(nrow(assigns))){a<-assigns[i,];v<-sum(yy0[a==1])/2-sum(yy0[a==0])/2;flag<-as.integer(abs(v)>=1.5-1e-12);extreme<-extreme+flag;toy<-append_row(toy,list(law=law,assignment=paste(a,collapse=''),statistic=v,extreme=flag))};put(paste('fixture/permutation',law,'allocations',sep='/'),nrow(assigns));put(paste('fixture/permutation',law,'extreme',sep='/'),extreme);put(paste('fixture/permutation',law,'exact_p',sep='/'),extreme/nrow(assigns))}
+keys<-sort(names(values));write_rows(out,data.frame(key=keys,value=vapply(keys,function(k)values[[k]],numeric(1)),check.names=FALSE))
+tables<-list(people=people,colleges=colleges,targets=targets,replicates=rep,intervals=ints,jackknife=jacks,stability=stable,permutations=perms,fixture_draws=fd,fixture_intervals=fi,fixture_moments=fm,toy_allocations=toy)
+for(name in names(tables))write_rows(sub('\\.csv$',paste0('_',name,'.csv'),out),tables[[name]])
+cat('UNIT07_ROUTE_OK keys=',length(keys),' people=1219\n',sep='')

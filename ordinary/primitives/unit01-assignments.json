@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "domain": "B9-U01-ASSIGN-v1",
+  "draws": 19999,
+  "columns": "student_id sorted lexical order",
+  "people": 1219,
+  "college_offered": {
+    "TC01": 35,
+    "TC02": 37,
+    "TC04": 41,
+    "TC07": 42,
+    "TC11": 39,
+    "TC12": 38,
+    "TC15": 43,
+    "TC17": 41,
+    "TC21": 35,
+    "TC23": 40,
+    "TC25": 33,
+    "TC30": 38,
+    "TC31": 38,
+    "TC33": 37,
+    "TC35": 36,
+    "TC36": 36
+  },
+  "tape_sha256": "7e56b0112dbc0c3d8cdff00e1a527e02e0915504e6bbbd7f78ec3921c2fefca7",
+  "new_world_draws": 0,
+  "seed_search": false,
+  "law_limit": "Frozen SHA256 pseudorandom masks are reproducibility inputs. The Monte Carlo argument assumes independent uniform legal assignments; fixed bytes do not prove this law."
+}

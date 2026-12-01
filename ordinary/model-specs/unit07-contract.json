@@ -1,0 +1,78 @@
+{
+  "agreement": {
+    "absolute": 1e-09,
+    "blank_status": "exact",
+    "integers": "exact",
+    "relative": 1e-08
+  },
+  "bootstrap": {
+    "bca": "z0=Phi^-1((less+0.5*ties)/B), ties=abs(theta*-theta)<=1e-12 and less=theta*<theta-1e-12. Delete one actual resampling unit (person for row, whole college for both college schemes). d=mean(jack)-jack; a=sum(d^3)/(6*sum(d^2)^(3/2)). Adjusted p=Phi(z0+(z0+zalpha)/(1-a*(z0+zalpha))). Require finite z0,a,positive denominators and ordered adjusted probabilities in[1/B,1-1/B]; otherwise BCa unavailable with status. No silent clipping.",
+    "college_equal": "Same college draws; average selected-record college means with equal college weights. SE=sample SD of college means/sqrt(G). Different target E(college selected-record mean).",
+    "college_pooled": "16 colleges sorted by college_id; sample16 whole colleges with replacement; retain all their observed grade records and multiplicities. Ratio of resampled sums/selected counts. Original and resample SE=sqrt(G/(G-1)*sum((Sg-theta*ng)^2))/sum(ng). IID comparable-college pairs (Sg,ng); size-weighted selected-person ratio E(S)/E(n).",
+    "intervals": "All95%. Analytic normal=theta+-z*original SE (no bootstrap bias correction). Percentile=Q(.025),Q(.975). Basic=[2theta-Q(.975),2theta-Q(.025)]. Studentized pivot=(theta*-theta)/SE*; reverse pivot quantiles using original SE. A nonpositive original or any replicate SE leaves studentized interval unavailable; no draw is discarded/redrawn. Percentile/basic remain available when statistics exist.",
+    "limits": "No representative college sampling, response exchangeability, actual-event ascertainment, finite-roster uncertainty or causal effect established. Fixed archived selected-record profile; all103 missing grades stay blank. With16 colleges these are working approximations, not proof that cluster bootstrap is valid.",
+    "quantiles": "Linear order-statistic interpolation type7: h=(m-1)p,j=floor(h),Q=(1-h+j)*x[j]+(h-j)*x[j+1] in zero-based ordering. Not boot.ci normal-scale interpolation. Endpoints are untruncated.",
+    "random_choices": "Inputs are gzip CSV tapes of zero-based replacement indices; generated once by Python standard random.Random(seed).randrange(n), draws1..1999; no seed search. All three numerical routes independently interpret the same indices. Frozen choices permit reproduction, not proof of an IID sampling law.",
+    "row": "1116 observed GPA12 records sorted by student_id; sample1116 with replacement. Mean and sample SD/sqrt(n). IID observed-person working population.",
+    "stability": "Report SD and percentile endpoints for all1999, first999 and last1000 fixed draws. This is numerical sensitivity, not a coverage study or CI on endpoints."
+  },
+  "fixtures": {
+    "degenerate_resamples": [
+      0,
+      0,
+      0,
+      4
+    ],
+    "enumeration": "All ordered replacement samples, lexicographic indices, with equal mass. Regular3^3=27; degenerate4^4=256; each whole-college3^3=27. Exact empirical-law moments use denominator number of enumerated samples. These fixtures are mathematical, not new Tonmick World draws.",
+    "regular_mean": [
+      1,
+      2,
+      4
+    ],
+    "unequal_colleges": [
+      [
+        0,
+        2
+      ],
+      [
+        4
+      ],
+      [
+        2,
+        3,
+        4
+      ]
+    ]
+  },
+  "frozen_utc": "2026-10-28T08:13:31.879748+00:00",
+  "id": "B9-U07-RESAMPLE-A1",
+  "inputs": {
+    "anchor_baseline.csv": "8ba580b70745f3e1cda663cf0c9a277a4cedfaccb870f885ffa441f036086850",
+    "anchor_participants.csv": "3708dda311ac5388800ade6fc6c73c31f9ed6b6d52c02bbf2be256ddd740dd2e",
+    "anchor_registry.csv": "df7761f29400ac18ea7ec6ab4f40a985e29796f12f1414e089d2781412afcd47"
+  },
+  "known_before_freeze": [
+    "Prior draft/bootstrap SE claims already read; no requirement that they be reproduced.",
+    "Units1/2/3/4/5/6/10 and their ordinary results are known. Unit3 already disclosed1116 grades and103 blanks.",
+    "This is a disclosed pre-calculation contract, not blind preregistration."
+  ],
+  "permutation": {
+    "choices": "Reuse all19999 unchanged Unit1 assignment masks; every college original offer total is checked in every mask.",
+    "count": "Original baseline-college-share weighted difference of recorded count means. Sharp null fixes each recorded count; offer assignment remains the original within-college law.",
+    "fixture": "Two paired colleges, one offered in each; y=[0,1,2,4],Z=[0,1,0,1]. Four legal allocations versus six unrestricted equal-size allocations; the unrestricted count-difference calculation uses a different randomization law.",
+    "rate_joint": "Log aggregate recorded rate ratio. Sharp null must fix each recorded count/exposure pair. A null about count alone does not fix postassignment exposure.",
+    "tails": "Two-sided absolute statistic, inclusive ties within1e-12; p=(extremes+1)/(B+1), MCSE=sqrt((extremes/B)*(1-extremes/B)/B). Fixed bytes do not prove independent uniform assignment draws. No automatic average-effect CI inversion."
+  },
+  "settings": {
+    "alpha": 0.05,
+    "bootstrap_draws": 1999,
+    "college_seed": 27072027,
+    "colleges": 16,
+    "observed_grades": 1116,
+    "people": 1219,
+    "permutations": 19999,
+    "row_seed": 27072026,
+    "tie_tolerance": 1e-12,
+    "z": 1.959963984540054
+  }
+}

@@ -1,0 +1,16 @@
+key,value
+center,3.0
+coefficient_guard,40.0
+count_budget,10000
+exposure_reference,12.0
+information_floor,1e-10
+logtheta_lower,-8.0
+logtheta_upper,8.0
+max_halvings,45
+max_iterations,120
+profile_lower,-8.0
+profile_step,1.0
+profile_upper,8.0
+score_tolerance,1e-10
+tail_threshold,6
+z,1.959963984540054
